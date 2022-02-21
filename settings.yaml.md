@@ -1,14 +1,11 @@
 # Configuration using settings.yaml
 
 ## Overview
+To set configuration options, create a file called **settings.yaml** and place in the same directory as the **csv_anonymizer.py** script.
 
-**settings.yaml** file is strucured in 5 different sections :
+As YAML as a better 'human' readability than json and looks more user-friendly, it has been chosen to use that format as configuration file for this script.
 
-1. [Console](#console): Control the look and feel related to the script execution.
-2. [Source](#source): CSV file to be transformed.
-3. [Output](#output): Location of CSV transformed by this anonymization script.
-4. [Transform](#transform): Scope of the transformation & how to transform (hash function & salt).
-5. [SelectionParameters](#selectionparameters): to precise the list of fields from your source file you want to anonymize or exclude from the anonymization process.
+The configuration file is strucured in 5 different sections containing parameters related to a specific topic. See here after an overview of the possible parameters per section :
 
 | Section                   | Parameter                                 | type      | default value | possible values   |
 | :-------------------------|:------------------------------------------|:----------|:--------------|:------------------|
@@ -33,9 +30,7 @@
 
 ## Console
 
-----
-
-xxx
+The Console section controls the look and feel related to the script execution.
 
 ### Banner
 
@@ -53,7 +48,7 @@ xxx
 
 ----
 
-xxx
+The Source section contains information related to the CSV file to be transformed / analyzed.
 
 ### CSVFile
 
@@ -67,7 +62,7 @@ xxx
 
 ----
 
-xxx
+The Output section contains parameters location and nomenclature of CSV generate as result of this anonymization script.
 
 ### CSVLocation
 
@@ -93,7 +88,7 @@ xxx
 
 ----
 
-xxx
+The Transform section proposed parameters on how to transform source file (hash function & salt) to apply on which part of the source file.
 
 ### Algorithm
 
@@ -117,7 +112,7 @@ xxx
 
 ----
 
-xxx
+The SelectionParameters section contains parameters to precise the list of fields from source file to be anonymized or excluded from the anonymization process.
 
 ### ExclusionList
 
