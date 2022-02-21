@@ -1,1 +1,1 @@
-# Welcome to the CSV-Anonymizer wiki!
+# Welcome to the CSV-Anonymizer wiki
