@@ -1,9 +1,10 @@
 # Configuration using settings.yaml
 
 ## Overview
+
 To set configuration options, create a file called **settings.yaml** and place in the same directory as the **csv_anonymizer.py** script.
 
-As YAML as a better 'human' readability than json and looks more user-friendly, it has been chosen to use that format as configuration file for this script.
+As YAML has a better 'human' readability than json and looks more user-friendly, it has been chosen to use that format as configuration file for this script.
 
 The configuration file is strucured in 5 different sections containing parameters related to a specific topic. See here after an overview of the possible parameters per section :
 
@@ -46,8 +47,6 @@ xxx
 
 ## Source
 
-----
-
 The Source section contains information related to the CSV file to be transformed / analyzed.
 
 ### CSVFile
@@ -59,8 +58,6 @@ xxx
 xxx
 
 ## Output
-
-----
 
 The Output section contains parameters location and nomenclature of CSV generate as result of this anonymization script.
 
@@ -86,8 +83,6 @@ xxx
 
 ## Transform
 
-----
-
 The Transform section proposed parameters on how to transform source file (hash function & salt) to apply on which part of the source file.
 
 ### Algorithm
@@ -109,8 +104,6 @@ xxx
 xxx
 
 ## SelectionParameters
-
-----
 
 The SelectionParameters section contains parameters to precise the list of fields from source file to be anonymized or excluded from the anonymization process.
 
