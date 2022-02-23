@@ -10,8 +10,8 @@ Instead of removing PII data, you can **anonymize** the PII by using hashing tec
 
 ## 🛠 Configuration
 
-This script takes parameters from a file named '**settings.yaml**' and located on the same directory as the script. To know more on the possibilities offered, you can refer to the [setting.yaml page](settings.yaml.md) on this wiki.
+This script takes parameters from a file named '**settings.yaml**' and located on the same directory as the script. To know more on the possibilities offered, you can refer to the [setting.yaml](settings.yaml.md) page on this wiki.
 
 ## 🔢 Sample Outcome
 
-See the [Sample](samples.md) page on this wiki site to visualize outcomes for various parameters.
+See the [Sample](Samples.md) page on this wiki site to visualize outcomes for various parameters.
