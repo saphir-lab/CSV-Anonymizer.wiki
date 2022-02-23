@@ -240,5 +240,5 @@ InclusionList:
 
 ### ParameterFile
 
-- CSVFile: Location & file name of the parameter file (in CSV format). See [Sample](Samples.md) page for more details.
+- CSVFile: Location & file name of the parameter file (in CSV format). See [Sample](Samples) page for more details.
 - CSVSeparator: Default value (**null**) will use same separator as the source file. Otherwise specify specific separator character for this parameter file.
