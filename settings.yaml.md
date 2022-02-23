@@ -37,18 +37,22 @@ The Console section controls the look and feel related to the script execution.
 
 <ins>Possible values:</ins>
 
-- null: no banner displayed at script execution.
-- \<number\>: a number between 0 & 9 to choose your favorite banner and have only this one displayed with each script execution.
-- "random": display a different/random banner with script name & version at each execution of the script.
+- **null**: no banner displayed at script execution.
+- **\<number\>**: a number between 0 & 9 to choose your favorite banner and have only this one displayed with each script execution.
+- **"random"**: display a different/random banner with script name & version at each execution of the script.
 ![Random Banner](./assets/img/banner_random.gif "Random Banner")
 
 ### ColoredOutput
 
-xxx
+This script is using a specific library named **colorama** in order to display some text in colors in a terminal/command prompt (banner, error message, etc). In case you encounter issue with this on your ssystem, or you simply don't want to have some colored text during execution, put the value to **false**.
+
+<ins>Sample banner without color :</ins>
+
+![Banner not colored](./assets/img/banner_no_color.png "Banner not colored")
 
 ### Debug
 
-xxx
+Note yet applicable.
 
 ## Source
 
