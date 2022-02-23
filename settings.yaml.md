@@ -35,7 +35,12 @@ The Console section controls the look and feel related to the script execution.
 
 ### Banner
 
-xxx
+<ins>Possible values:</ins>
+
+- null: no banner displayed at script execution.
+- \<number\>: a number between 0 & 9 to choose your favorite banner and have only this one displayed with each script execution.
+- "random": display a different/random banner with script name & version at each execution of the script.
+![Random Banner](./assets/img/banner_random.gif "Random Banner")
 
 ### ColoredOutput
 
