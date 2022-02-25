@@ -1,6 +1,6 @@
 # Sample
 
-All examples here below have used following template as source file for anonimization :
+All examples here below have used following template as source file for anonymization :
 ![Source file](./assets/img/csv_org.png "Source file with all columns in clear text")
 
 >**Note**:
@@ -85,11 +85,12 @@ and using a CSV parameter file with following content
 
 >**Note**
 >
->As you can see, some columns have been omitted compared to original source file. These columns will then NOT be present on the ouput file.
->This can be a technique to drop unnecesary columns from original source file.
+>In this scenario, some columns have been omitted compared to original source file. These columns will then NOT be present on the output file.
+>This can be used a technique to drop unnecessary columns from original source file.
 >
 >Note as well information during script execution:
->![Logging](./assets/img/csv_parameter_running_output.png "Logging during sript execution")
+>
+>![Logging](./assets/img/csv_parameter_running_output.png "Logging during script execution")
 
 **Outcome**
 ![Result](./assets/img/csv_hashed_parameterfile.png "Result of Anonymization with ParameterFile")
@@ -111,7 +112,7 @@ xxx
 >  Algorithm: null     
 >```
 >
-> Doing this can be an interresting step in order to build you ParameterFile.csv file and decide which column to drop (for example in case of no or 1 single value in the entire file for a specific column)
+> Doing this can be an interesting step in order to build a ParameterFile.csv file and decide which column to drop (for example in case of no or 1 single value in the entire file for a specific column)
 >
 ><ins>Remark:</ins>
 >
