@@ -102,6 +102,8 @@ xxx
 >
 >In case you want to generate only the Overview File **without anonymizing data**, you can use following parameters
 >
+>**settings.yaml**
+>
 >```yaml
 >Output:
 >  OverviewFile: true
@@ -113,7 +115,18 @@ xxx
 >
 ><ins>Remark:</ins>
 >
->In case OverviewFile is false & Algorithm is null, then default algorithm will be set (blake2s) & anonymization will be processed.
+>In case of
+>
+>**settings.yaml**
+>
+>```yaml
+>Output:
+>  OverviewFile: false
+>Transform:
+>  Algorithm: null     
+>```
+>
+>Here default algorithm will be set to "blake2s" & anonymization will be processed.
 
 ## KeepColumnName: false
 
