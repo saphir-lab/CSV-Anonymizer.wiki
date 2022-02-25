@@ -130,7 +130,7 @@ and using a CSV parameter file with following content:
 
 ## KeepColumnName: false
 
-When this parameter is set to false, script will change existing csv header to specify which  columns habe been anonymized using which algorithm.  
+When this parameter is set to false, script will change existing csv header to specify which column has been anonymized using which algorithm.  
 
 **Outcome**
 
@@ -141,7 +141,7 @@ When this parameter is set to false, script will change existing csv header to s
 >Columns not anonymized will not have their header modified (see column highlighted in green here in snapshot here above).
 
 ## KeepOriginalValues: true
-Can be used for debugging purpose in iorder to have on the same file original value in clear text & his anonymzed version just after.
+Can be used for debugging purpose in order to have on the same file original value in clear text & his anonymized version just after.
 
 **Outcome**
 
@@ -149,7 +149,7 @@ Can be used for debugging purpose in iorder to have on the same file original va
 
 >**Note**:
 >
->KeepColumnName parameter is force to value false in order to have different header for both columns).
+>KeepColumnName parameter is forced to value false in order to have different header for both columns).
 
 ## Transform Algorithm
 
