@@ -5,11 +5,87 @@ All examples here below have used following template as source file for anonimiz
 
 ## Selection Parameters
 
+Selection parameter provide possibility to select which columns of the source CSV file wil be anonymized.
+
+### All
+
+**settings.yaml**
+
+```yaml
+Transform:
+  Selection: All  
+```
+
+**Objective**: All columns of source file will be anonymized.
+
+**Outcome**
+![Result](./assets/img/csv_hashed_all.png "Result of Anonimization with ExclusionList").
+
 ### ExclusionList
+
+**settings.yaml**
+
+```yaml
+Transform:
+  Selection: ExclusionList
+SelectionParameters:
+  ExclusionList:        
+  - CustomerKey
+  - TotalChildren
+```
+
+**Objective**: All columns of source file will be anonymized **except** the one specified in the ExclusionList parameter.  
+
+**Outcome**
+![Result](./assets/img/csv_hashed_exclusion.png "Result of Anonimization with ExclusionList").
 
 ### InclusionList
 
+**settings.yaml**
+
+```yaml
+Transform:
+  Selection: InclusionList  
+SelectionParameters:
+  InclusionList:        
+  - CustomerName
+  - Address
+  - AccountNumber
+  - PhoneNumber
+  - Email
+```
+
+**Objective**: **Only** the columns specified in the InclusionList parameter will be anonymized
+
+**Outcome**
+![Result](./assets/img/csv_hashed_inclusion.png "Result of Anonimization with InclusionList").
+
 ### ParameterFile
+
+```yaml
+Transform:
+  Selection: ParameterFile  
+```
+
+and using a CSV parameter file with following content
+
+|ColumnName|ToHash|
+|---|---|
+|CustomerKey|N|
+|Gender|N|
+|TotalChildren|N|
+|City|N|
+|AccountNumber|Y|
+|PhoneNumber|Y|
+|Email|Y|
+
+>**Note**
+>
+>As you can see in this parameters we have omiited some columns from the original source file. These one will not be present on the ouput file.
+>This is a technique to drop some unnecesary columns from an export file
+
+**Outcome**
+![Result](./assets/img/csv_hashed_parameterfile.png "Result of Anonimization with ParameterFile").
 
 ## Different CSV separator for source & outcome
 
