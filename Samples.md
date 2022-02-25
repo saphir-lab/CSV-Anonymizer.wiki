@@ -113,9 +113,7 @@ xxx
 >
 > Doing this can be an interesting step in order to build a ParameterFile.csv file and decide which column to drop (for example in case of no or 1 single value in the entire file for a specific column)
 >
-><ins>Remark:</ins>
->
->In case of
+>In case of:
 >
 >**settings.yaml**
 >
@@ -126,7 +124,7 @@ xxx
 >  Algorithm: null     
 >```
 >
->Here default algorithm will be set to "blake2s" & anonymization will be processed.
+>In this scenario, as no overview file needs to be generated, anonymization will then be processed with algorithm set to default value (blake2s).
 
 ## KeepColumnName: false
 
