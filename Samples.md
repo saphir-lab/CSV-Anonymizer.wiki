@@ -141,7 +141,7 @@ When this parameter is set to false, script will change existing csv header to s
 >Columns not anonymized will not have their header modified (see column highlighted in green here in snapshot here above).
 
 ## KeepOriginalValues: true
-Can be used for debugging purpose in order to have on the same file original value in clear text & his anonymized version just after.
+Can be used for debugging purpose in order to have on the same file original value in clear text & his anonymized value in next column.
 
 **Outcome**
 
