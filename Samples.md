@@ -1,7 +1,7 @@
 # Sample
 
 All examples here below have used following template as source file for anonimization :
-![Source file](/assets/img/csv_org.png "Source file with all columns in clear text").
+![Source file](./assets/img/csv_org.png "Source file with all columns in clear text").
 
 ## Selection Parameters
 
