@@ -92,15 +92,17 @@ and using a CSV parameter file with following content:
 
 ![Result](./assets/img/csv_hashed_parameterfile.png "Result of Anonymization with ParameterFile")
 
-## Different CSV separator for source & outcome
-
 ## OverviewFile
 
-xxx
+**Objective**: Provide some general statistics on data **before** hashing. This can be interesting in case we need to do data quality analysis. It will be more limited that we data in clear, but gives already an indication on disparity of length foreach field (in case we expect a fixed length of value for some columns).  
+
+**Outcome**
+
+![Overview](./assets/img/csv_overview.png "Overview File")
 
 >**Note**:
 >
->In case you want to generate only the Overview File **without anonymizing data**, you can use following parameters
+>In order to generate only the Overview file **without anonymizing data**, you can use following parameters:
 >
 >**settings.yaml**
 >
@@ -128,7 +130,26 @@ xxx
 
 ## KeepColumnName: false
 
+When this parameter is set to false, script will change existing csv header to specify which  columns habe been anonymized using which algorithm.  
+
+**Outcome**
+
+![ColumnName](./assets/img/csv_sha1_columnname.png "Change Column Names")
+
+>**Note**:
+>
+>Columns not anonymized will not have their header modified (see column highlighted in green here in snapshot here above).
+
 ## KeepOriginalValues: true
+Can be used for debugging purpose in iorder to have on the same file original value in clear text & his anonymzed version just after.
+
+**Outcome**
+
+![KeepOriginalValues](./assets/img/csv_hashed_keep_original_values.png "KeepOriginalValues")
+
+>**Note**:
+>
+>KeepColumnName parameter is force to value false in order to have different header for both columns).
 
 ## Transform Algorithm
 
