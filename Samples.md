@@ -3,6 +3,10 @@
 All examples here below have used following template as source file for anonimization :
 ![Source file](./assets/img/csv_org.png "Source file with all columns in clear text").
 
+>**Note**:
+>
+>sha1 has been apply on various exemple in ordere to limit size of the hash value & improve visibility of the result.
+
 ## Selection Parameters
 
 Selection parameter provide possibility to select which columns of the source CSV file wil be anonymized.
