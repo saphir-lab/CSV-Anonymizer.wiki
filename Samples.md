@@ -1,4 +1,4 @@
-# Sample
+# Samples
 
 All examples here below have used following template as source file for anonymization :
 
