@@ -71,17 +71,8 @@ Transform:
   Selection: ParameterFile  
 ```
 
-and using a CSV parameter file with following content
-
-|ColumnName|ToHash|
-|---|---|
-|CustomerKey|N|
-|Gender|N|
-|TotalChildren|N|
-|City|N|
-|AccountNumber|Y|
-|PhoneNumber|Y|
-|Email|Y|
+and using a CSV parameter file with following content:
+![ParameterFile](./assets/img/csv_parameter_file.png "ParameterFile Content")
 
 >**Note**
 >
