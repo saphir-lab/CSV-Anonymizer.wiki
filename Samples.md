@@ -94,7 +94,7 @@ and using a CSV parameter file with following content:
 
 ## OverviewFile
 
-**Objective**: Provide some general statistics on data **before** hashing. This can be interesting in case we need to do data quality analysis. It will be more limited that we data in clear, but gives already an indication on disparity of length foreach field (in case we expect a fixed length of value for some columns).  
+**Objective**: Provide some general statistics on data **before** hashing. This can be interestring in case we need to do data quality analysis. It will be more limited that we data in clear, but gives already an indication on disparity of length foreach field (in case we expect a fixed length of value for some columns).  
 
 **Outcome**
 
@@ -113,7 +113,7 @@ and using a CSV parameter file with following content:
 >  Algorithm: null     
 >```
 >
-> Doing this can be an interesting step in order to build a ParameterFile.csv file and decide which column to drop (for example in case of no or 1 single value in the entire file for a specific column)
+> Doing this can be an interestring step in order to build a ParameterFile.csv file and decide which column to drop (for example in case of no or 1 single value in the entire file for a specific column)
 >
 >In case of:
 >
@@ -130,7 +130,7 @@ and using a CSV parameter file with following content:
 
 ## KeepColumnName: false
 
-When this parameter is set to false, script will change existing csv header to specify which column has been anonymized using which algorithm.  
+When this parameter is set to false, script will change existring csv header to specify which column has been anonymized using which algorithm.  
 
 **Outcome**
 
@@ -141,6 +141,7 @@ When this parameter is set to false, script will change existing csv header to s
 >Columns not anonymized will not have their header modified (see column highlighted in green here in snapshot here above).
 
 ## KeepOriginalValues: true
+
 Can be used for debugging purpose in order to have on the same file original value in clear text & his anonymized value in next column.
 
 **Outcome**
@@ -153,4 +154,73 @@ Can be used for debugging purpose in order to have on the same file original val
 
 ## Transform Algorithm
 
+You can choose various hashing function. Depending on your choice, the length of the transformed value will vary.
+See here after a few examples:
+
+#### sha1 (160 bits)
+
+result is a string of 40 hexadecimal characters.
+
+![sha1](./assets/img/csv_hashed_algo_sha1.png "sha1")
+
+#### blake2s (256 bits)
+
+result is a string of 64 hexadecimal characters.
+
+![blake2s](./assets/img/csv_hashed_algo_blake2s.png "blake2s")
+
+#### sha3_256 (256 bits)
+
+result is a string of 64 hexadecimal characters.
+
+![sha3_256](./assets/img/csv_hashed_algo_sha3_256.png "sha3_256")
+
+#### sha3_384 (384 bits)
+
+result is a string of 96 hexadecimal characters.
+
+![sha3_384](./assets/img/csv_hashed_algo_sha3_384.png "sha3_384")
+
+#### sha3_512 (512 bits))
+
+result is a string of 128 hexadecimal characters.
+
+![sha3_512](./assets/img/csv_hashed_algo_sha3_512.png "sha3_512")
+
+>**Note**
+>
+> Other algorithms are proposed that are not really hashing algorithms but are also transforming original data:
+>
+>#### index
+>
+> This one refer to the index of the value in the file. This means this can change from one file from an other depending of order/presence of data.
+>
+>![index](./assets/img/csv_hashed_algo_index.png "index")
+>
+>#### length
+>
+> Calculate the length of each value instead of hashing. Can be interrestring to run as extra report after anonimization in case you need to perform also some data quality analysis.
+>
+>![length](./assets/img/csv_hashed_algo_length.png "length")
+>
+
 ## Transform Salt
+
+You can specify a salt (let's say a 'password' of your choice) in order to modify the default hash value provided by hashing algorithm for a value. This is to prevent "rainbow attack" against your anonymized data (at the moment the salt/password is unknow for the attacker).
+The salt can be used for any hash functions (note that it will not affect algorithm length nor index). Here after, you can see the hash value is different for the same original value & same algorithm :
+
+#### sha1 (no salt)
+
+![sha1](./assets/img/csv_hashed_algo_sha1.png "sha1 no salt")
+
+#### sha1 (salt = test)
+
+![sha1_salted](./assets/img/csv_hashed_algo_sha1_salted.png "sha1 salted")
+
+>**Note**
+>
+> **Same Salt is applied for the entire file.** This means that identical values will have the same hash value. This is indeed something required in order to do some analytics afterwards.
+Example of identical values & hashes :
+>
+>![hash_same_value](./assets/img/csv_hashed_same_values.png "hashes with same values")
+>
