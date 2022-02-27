@@ -82,7 +82,7 @@ and using a CSV parameter file with following content:
 >**Note**
 >
 >In this scenario, some columns have been omitted compared to original source file. These columns will then NOT be present on the output file.
->This can be used a technique to drop unnecessary columns from original source file.
+>This can be used as technique to drop unnecessary columns from original source file.
 >
 >Note as well information during script execution:
 >
