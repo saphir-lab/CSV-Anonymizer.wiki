@@ -219,8 +219,9 @@ The salt can be used for any hash functions (note that it will not affect algori
 
 >**Note**
 >
-> **Same Salt is applied for the entire file.** This means that identical values will have the same hash value. This is indeed something required in order to do some analytics afterwards.
-Example of identical values & hashes :
+> **Same Salt is applied for the entire file.** This means that identical values will have the same hash value. This is indeed something required in order to perfom some analytics afterwards.
+>
+>Example of identical values & hashes :
 >
 >![hash_same_value](./assets/img/csv_hashed_same_values.png "hashes with same values")
 >
