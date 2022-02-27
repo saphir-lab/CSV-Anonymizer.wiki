@@ -157,31 +157,31 @@ Can be used for debugging purpose in order to have on the same file original val
 You can choose various hashing function. Depending on your choice, the length of the transformed value will vary.
 See here after a few examples:
 
-#### sha1 (160 bits)
+### sha1 (160 bits)
 
 result is a string of 40 hexadecimal characters.
 
 ![sha1](./assets/img/csv_hashed_algo_sha1.png "sha1")
 
-#### blake2s (256 bits)
+### blake2s (256 bits)
 
 result is a string of 64 hexadecimal characters.
 
 ![blake2s](./assets/img/csv_hashed_algo_blake2s.png "blake2s")
 
-#### sha3_256 (256 bits)
+### sha3_256 (256 bits)
 
 result is a string of 64 hexadecimal characters.
 
 ![sha3_256](./assets/img/csv_hashed_algo_sha3_256.png "sha3_256")
 
-#### sha3_384 (384 bits)
+### sha3_384 (384 bits)
 
 result is a string of 96 hexadecimal characters.
 
 ![sha3_384](./assets/img/csv_hashed_algo_sha3_384.png "sha3_384")
 
-#### sha3_512 (512 bits))
+### sha3_512 (512 bits))
 
 result is a string of 128 hexadecimal characters.
 
@@ -191,13 +191,13 @@ result is a string of 128 hexadecimal characters.
 >
 > Other algorithms are proposed that are not really hashing algorithms but are also transforming original data:
 >
->#### index
+>### index
 >
 > This one refer to the index of the value in the file. This means this can change from one file from an other depending of order/presence of data.
 >
 >![index](./assets/img/csv_hashed_algo_index.png "index")
 >
->#### length
+>### length
 >
 > Calculate the length of each value instead of hashing. Can be interrestring to run as extra report after anonimization in case you need to perform also some data quality analysis.
 >
@@ -209,11 +209,11 @@ result is a string of 128 hexadecimal characters.
 You can specify a salt (let's say a 'password' of your choice) in order to modify the default hash value provided by hashing algorithm for a value. This is to prevent "rainbow attack" against your anonymized data (at the moment the salt/password is unknow for the attacker).
 The salt can be used for any hash functions (note that it will not affect algorithm length nor index). Here after, you can see the hash value is different for the same original value & same algorithm :
 
-#### sha1 (no salt)
+### sha1 (no salt)
 
 ![sha1](./assets/img/csv_hashed_algo_sha1.png "sha1 no salt")
 
-#### sha1 (salt = test)
+### sha1 (salt = test)
 
 ![sha1_salted](./assets/img/csv_hashed_algo_sha1_salted.png "sha1 salted")
 
