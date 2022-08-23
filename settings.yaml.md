@@ -15,6 +15,7 @@ The configuration file is structured in 5 different sections containing paramete
 |                           | [Debug](#debug)                           | text      | verbose       | (not defined yet) |
 | [Source](#source)         | [CSVFile](#csvfile)                       | path      | null          | null, \<file path\> |
 |                           | [CSVSeparator](#csvseparator)             | 1 char    | ;             | (free text. usual values are ';' or ',' or '\t' or '\|') |
+|                           | [ChunkSize](#chunksize)                   | integer   | 25000         | (any number \>0)  |
 | [Output](#output)         | [CSVLocation](#csvlocation)               | path      | null          | null, \<folder path\> |
 |                           | [CSVSeparator](#csvseparator)             | 1 char    | null          | (free text. usual values are ';' or ',' or '\t' or '\|') |
 |                           | [OverviewFile](#overviewfile)             | boolean   | false         | true, false       |
@@ -24,6 +25,7 @@ The configuration file is structured in 5 different sections containing paramete
 |                           | [Salt](#salt)                             | text      | null          | null, (free text) |
 |                           | [KeepOriginalValues](#keeporiginalvalues) | boolean   | false         | true, false       |
 |                           | [KeepColumnName](#keepcolumnname)         | boolean   | true          | true, false       |
+|                           | [ChunkOutput](#chunkoutput)               | boolean   | true          | true, false       |
 |                           | [Selection](#selection)                   | text      | 'All'         | All, ExclusionList, InclusionList, ParameterFile |
 | [SelectionParameters](#selectionParameters) | [ExclusionList](#exclusionlist)  | list | (empty)   | (free text)       |
 |                           | [InclusionList](#inclusionlist)           | list      | (empty)       | (free text)       |
@@ -83,6 +85,20 @@ Default value is the semi-column (**";"**).
 > - In case of **wrong separator** specified, the source file specified could failed to load or can be loaded but will be considered having only 1 column (all data of the line as a single value).
 >
 > - In case a source file is loaded & detected having **only 1 column**, a warning message will be prompted asking if you want to proceed with anonymization. This is to offer the possibility to anonymize CSV effectively having 1 single column (so not really CSV but more list of values to be anonymized) or to highlight the fact the separator specified is probably not the correct one for this source file.
+
+### ChunkSize
+integer (positive number only).
+
+Will process the entire source CSV File by chunk (subset) of x lines of data, x being the number specified for this parameter.
+
+Reason to use chunk is when reading large CSV file.
+This saves computational memory and improves the efficiency of the code.
+
+>**Note**:
+>
+> - Header in not counted as part of the chunksize (so it is really 'x' line of DATA)
+> - You may want adjust value based on file you are reading (number of columns) & available memory present on the computer running this script. 
+
 
 ## Output
 
@@ -194,6 +210,22 @@ If set to **false**, will adapt the name of the column in the CSV header to refl
 Example:
 
 - "Col1" is renamed as "Col1_sha1"
+
+### ChunkOutput
+Boolean.
+
+If set to **false**, will generate 1 single output file. Once processed, each chunk output will be added/appended to current output CSV file.
+
+If set to **true**, will generate 1 distinct output file per chunk processed (see [ChunkSize](#chunksize)).
+
+>**Note**:
+>
+> - if multiple files are generated, each of them will have a name suffix _chunk\<x\>
+> - in case of option **Algorithm: index**, ChunkOutput value **will be forced to true.** 
+>
+>   - Indeed, index value is recalculated when processing each chunk. 
+>   - This means a value can have different indexes depending of chunk. 
+>   - By creating multiple output files, we insure integrity of value inside a single file. 
 
 ### Selection
 
