@@ -220,7 +220,8 @@ If set to **true**, will generate 1 distinct output file per chunk processed (se
 
 >**Note**:
 >
-> - if multiple files are generated, each of them will have a name suffix _chunk\<x\>
+> - if multiple files are generated, each of them will have a name suffix _chunk\<x\>.
+> - OverviewFile will be chunked by default to insure integrity of statistics it contains.
 > - in case of option **Algorithm: index**, ChunkOutput value **will be forced to true.** 
 >
 >   - Indeed, index value is recalculated when processing each chunk. 
